@@ -1,0 +1,29 @@
+service: my-serverless-app
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-southeast-1
+
+plugins:
+  - serverless-offline
+
+functions:
+  hello:
+    handler: handler.hello
+    events:
+      - http:
+          path: hello
+          method: get
+  greet:
+    handler: greet.greet
+    events:
+      - http:
+          path: greet
+          method: get
+  echo:
+    handler: echo.echo
+    events:
+    - http:
+        path: echo
+        method: post
